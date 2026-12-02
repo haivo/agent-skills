@@ -1,6 +1,7 @@
 ﻿using Store.Api.Data;
 using Store.Api.Dtos;
 using Store.Api.Entities;
+using Store.Api.Middleware;
 
 namespace Store.Api.Features.Products.Commands
 {
@@ -12,7 +13,8 @@ namespace Store.Api.Features.Products.Commands
         {
             var product = await db.Products.FindAsync([c.Id], ct);
 
-            if (product is null) return false;
+            if (product is null)
+                throw new NotFoundExceptions($"Product {c.Id} was not found.");
 
             var r = c.request;
             product.Name = r.Name;

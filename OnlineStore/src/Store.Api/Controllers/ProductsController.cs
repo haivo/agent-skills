@@ -100,7 +100,7 @@ namespace Store.Api.Controllers
             CancellationToken ct)
         { 
             var update = await handler.Handle(new UpdateProduct(request.Id, request), ct);
-            return update ? NoContent() : NotFound();
+            return NoContent();
         }
 
         [HttpDelete("{id:long}")]
@@ -109,7 +109,7 @@ namespace Store.Api.Controllers
             CancellationToken ct)
         {
             var delete = await handler.Handle(new DeleteProduct(Id), ct);
-            return delete ? NoContent() : NotFound();
+            return NoContent();
         }
     }
 }
