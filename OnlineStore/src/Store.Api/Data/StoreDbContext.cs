@@ -11,8 +11,10 @@ namespace Store.Api.Data
         {
             b.Entity<Product>(e =>
             {
-                e.Property(p => p.Name).HasMaxLength(200).IsRequired();
-                e.Property(p => p.Price).HasPrecision(18, 2);
+                e.Property(p => p.Name).HasMaxLength(100).IsUnicode(false).IsRequired();
+                e.Property(p => p.Category).HasMaxLength(100).IsUnicode(false);
+                e.Property(p => p.Color).HasMaxLength(20).IsUnicode(false);
+                e.Property(p => p.UnitPrice).HasPrecision(18, 2);
             });
         }
     }
