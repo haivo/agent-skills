@@ -4,6 +4,7 @@ using Store.Api.Dtos;
 using Store.Api.Features;
 using Store.Api.Features.Products.Commands;
 using Store.Api.Features.Products.Queries;
+using Store.Api.Middleware;
 using Store.Api.Services;
 
 
@@ -36,7 +37,14 @@ builder.Services.AddDbContext<StoreDbContext>(option =>
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
+//Add by HVo 12/2/26
+builder.Services.AddProblemDetails();
+builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+
 var app = builder.Build();
+// Add by HVo 12/2/26
+app.UseExceptionHandler();
+
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
