@@ -99,7 +99,7 @@ namespace Store.Api.Controllers
             [FromServices] ICommandHandlers<UpdateProduct, bool> handler,
             CancellationToken ct)
         { 
-            var update = await handler.Handle(new UpdateProduct(request.Id, request), ct);
+            var update = await handler.Handle(new UpdateProduct(Id, request), ct);
             return NoContent();
         }
 
