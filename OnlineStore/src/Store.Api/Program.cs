@@ -4,8 +4,9 @@ using Store.Api.Dtos;
 using Store.Api.Features;
 using Store.Api.Features.Products.Commands;
 using Store.Api.Features.Products.Queries;
+using Store.Api.Features.Orders.Commands;
+using Store.Api.Features.Orders.Queries;
 using Store.Api.Middleware;
-using Store.Api.Services;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -13,15 +14,6 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 
 builder.Services.AddControllers();
-//Add by HVo 11/28/26
-//Comment this out
-//builder.Services.AddSingleton<IProductService, ProductService>();
-
-//Update to this line because
-//A singleton lives for the whole app, but a DbContext lives for one request. If you leave AddSingleton,
-//the app throws "Cannot consume scoped service from singleton" at startup.
-builder.Services.AddScoped<IProductService, ProductService>();
-
 //HVo 12/1/26
 builder.Services.AddScoped<IQueryHandlers<GetProductById, ProductResponse?>, GetProductByIdHandler>();
 builder.Services.AddScoped<IQueryHandlers<GetProducts, List<ProductResponse>>, GetProductsHandler>();
@@ -29,8 +21,8 @@ builder.Services.AddScoped<IQueryHandlers<GetProducts, List<ProductResponse>>, G
 builder.Services.AddScoped<ICommandHandlers<CreateProduct, ProductResponse>, CreateProductHandler>();
 builder.Services.AddScoped<ICommandHandlers<UpdateProduct, bool>, UpdateProductHandler>();
 builder.Services.AddScoped<ICommandHandlers<DeleteProduct, bool>, DeleteProductHandler>();
-
-
+builder.Services.AddScoped<ICommandHandlers<CreateOrder, OrderResponse>, CreateOrderHandler>();
+builder.Services.AddScoped<IQueryHandlers<GetOrderById, OrderResponse?>, GetOrderByIdHandler>();
 
 builder.Services.AddDbContext<StoreDbContext>(option => 
     option.UseSqlServer(builder.Configuration.GetConnectionString("OnlineStore")));

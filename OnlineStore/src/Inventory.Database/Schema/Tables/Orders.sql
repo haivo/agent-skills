@@ -1,0 +1,6 @@
+﻿CREATE TABLE [dbo].[Orders] (
+    [Id]        BIGINT IDENTITY (1, 1) NOT NULL,
+    [CreatedAt] DATETIME2 NOT NULL CONSTRAINT [DF_Orders_CreatedAt] DEFAULT (SYSUTCDATETIME()),
+    [Total]     DECIMAL (18, 2) NOT NULL,
+    CONSTRAINT [PK_Orders] PRIMARY KEY CLUSTERED ([Id] ASC)
+);

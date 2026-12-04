@@ -6,6 +6,8 @@ namespace Store.Api.Data
     public class StoreDbContext(DbContextOptions<StoreDbContext> options) : DbContext(options)
     {
         public DbSet<Product> Products => Set<Product>();
+        public DbSet<Order> Orders => Set<Order>();
+        public DbSet<OrderItem> OrderItems => Set<OrderItem>();
 
         protected override void OnModelCreating(ModelBuilder b)
         {
@@ -16,6 +18,9 @@ namespace Store.Api.Data
                 e.Property(p => p.Color).HasMaxLength(20).IsUnicode(false);
                 e.Property(p => p.UnitPrice).HasPrecision(18, 2);
             });
+
+            b.Entity<Order>(e => e.Property(o => o.Total).HasPrecision(18, 2));
+            b.Entity<OrderItem>(e => e.Property(oi => oi.UnitPrice).HasPrecision(18, 2));
         }
     }
 }

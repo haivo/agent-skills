@@ -87,6 +87,8 @@
     <Build Include="Schema\Tables\UserInfo.sql" />
     <Build Include="Schema\StoredProcedures\Jwt_Get_All_PublicKeys.sql" />
     <Build Include="Schema\StoredProcedures\Jwt_Get_PublicKeys.sql" />
+    <Build Include="Schema\Tables\Orders.sql" />
+    <Build Include="Schema\Tables\OrderItems.sql" />
   </ItemGroup>
   <ItemGroup>
     <PostDeploy Include="Scripts\PostDeploy.sql" />

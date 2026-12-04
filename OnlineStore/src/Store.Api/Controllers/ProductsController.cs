@@ -4,7 +4,6 @@ using Store.Api.Entities;
 using Store.Api.Features;
 using Store.Api.Features.Products.Commands;
 using Store.Api.Features.Products.Queries;
-using Store.Api.Services;
 
 namespace Store.Api.Controllers
 {
